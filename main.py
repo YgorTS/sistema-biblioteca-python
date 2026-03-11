@@ -1,4 +1,20 @@
+import json
+
+
 biblioteca = []
+
+def salvar_dados():
+    with open("biblioteca.json", "w") as arquivo :
+        json.dump(biblioteca, arquivo, indent=4)
+
+
+def carregar_dados():
+    global biblioteca
+    try:
+        with open ("biblioteca.json","r") as arquivo:
+            biblioteca = json.load(arquivo)
+    except FileNotFoundError:
+        biblioteca = []
 
 def mostrar_menu():
     print("\nSistema de Biblioteca")
@@ -19,6 +35,7 @@ def cadastrar_livro():
     }
 
     biblioteca.append(livro)
+    salvar_dados()
     print("Livro cadastrado com sucesso!")
 
 def listar_livros():
@@ -46,6 +63,7 @@ def emprestar_livro():
         if livro["titulo"].lower() == titulo.lower():
             if livro["disponivel"]:
                 livro["disponivel"] = False
+                salvar_dados()
                 print("Livro emprestado com sucesso!")
             else:
                 print("Livro já está emprestado.")
@@ -60,6 +78,7 @@ def devolver_livro():
         if livro["titulo"].lower() == titulo.lower():
             if not livro["disponivel"]:
                 livro["disponivel"] = True
+                salvar_dados()
                 print("Livro devolvido com sucesso!")
             else:
                 print("Esse livro já está disponível.")
@@ -68,6 +87,8 @@ def devolver_livro():
     print("Livro não encontrado.")
 
 def main():
+    carregar_dados()
+
     while True:
         mostrar_menu()
         opcao = input("Escolha: ")

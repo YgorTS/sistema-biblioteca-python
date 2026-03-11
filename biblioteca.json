@@ -1,0 +1,12 @@
+[
+    {
+        "titulo": "1984",
+        "autor": "George Orwell",
+        "disponivel": true
+    },
+    {
+        "titulo": "O pequeno Principe",
+        "autor": "Antoine de Saint-Exup\u00e9ry",
+        "disponivel": true
+    }
+]
